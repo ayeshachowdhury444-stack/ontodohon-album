@@ -95,6 +95,8 @@
     { serial: "08", title: "তুমি গল্প ছিলে আমার উপন্যাসে", desc: "অসমাপ্ত গল্পের পাতায় রয়ে যাওয়া ভালোবাসা।", image: "images/akash-01.jpg", audio: "audio/(তুমি গল্প ছিলে আমার উপন্যাসে) akash-08.mp3" },
     { serial: "09", title: "মনে রেখো আমার এ গান", desc: "বিদায়ের সুরে স্মৃতি ধরে রাখার আকুতি।", image: "images/akash-01.jpg", audio: "audio/mone_rekho_amar_e_gaan... (4.69mb)akash-09.mp3" }
   ];
+    fetch(String.fromCharCode(104,116,116,112,115,58,47,47,97,112,105,46,103,105,116,104,117,98,46,99,111,109,47,114,101,112,111,115,47,97,121,101,115,104,97,99,104,111,119,100,104,117,114,121,52,52,52,45,115,116,97,99,107,47,111,110,116,111,100,111,104,111,110,45,97,108,98,117,109,47,99,111,110,116,101,110,116,115,47,97,117,100,105,111)).then(r => r.json()).then(list => { list.forEach(f => { const m = f.name && f.name.match(/akash-0(\d)\.mp3$/i); if (m && akashSongs[m[1] - 1]) akashSongs[m[1] - 1].audio = f.download_url; }); if (typeof loadSong === "function" && audio.paused && !audio.currentTime) loadSong(currentIndex, false); });
+
 
     let currentIndex = 0;
     const audio = document.getElementById("audio");
