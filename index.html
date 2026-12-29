@@ -84,17 +84,18 @@
   </div>
   <script>
     const APK_DOWNLOAD_URL = "#";
-    const akashSongs = [
-      { serial: "01", title: "তোমারে আমি যে কত ভালোবাসি গো", desc: "নীরব সন্ধ্যার বুকে জমে থাকা গভীর ভালোবাসার সুর।", image: "images/akash-01.jpg", audio: "audio/তোমারে_আমিযে_কতো_ভালোবাসি_গো... (2.85MB) akash-01.mp3" },
-      { serial: "02", title: "আমি তোমারই প্রেমও ভিখারী", desc: "অভিমান আর আকুলতার মাঝে আকাশের কণ্ঠে ব্যাকুলতা।", image: "images/akash-01.jpg", audio: "audio/আমি_তোমারি_প্রেমও_ভিখারী... (3.97MB)akash-02.mp3" },
-      { serial: "03", title: "Sorry Dipannita", desc: "না-বলা অপরাধবোধ আর চাপা কষ্টের ভারী মুহূর্ত।", image: "images/akash-01.jpg", audio: "audio/Sorry_Dipannita(128k).mp3 (5.59MB) → akash-03.mp3" },
-      { serial: "04", title: "তুমি মন ছুঁয়ে বলো", desc: "সন্ধ্যার নীরব চোখের দিকে তাকিয়ে মনের কথা খোঁজার সময়।", image: "images/akash-01.jpg", audio: "audio/Tumi_Mon_Chuye_Bolo... (3.56MB) akash-04.mp3" },
-      { serial: "05", title: "আমার দেহের মাঝে মিশে যাওনা তুমি", desc: "কাছে থাকার তীব্র আকাঙ্ক্ষা আর অন্তঃদহনের আবেগ।", image: "images/akash-01.jpg", audio: "audio/আমার_দেহের_মাঝে_মিশে_যাওনা_তুমি... (3.12MB) akash-05.mp3" },
-      { serial: "06", title: "যত দূরে যাইনা কেন থাকবো তোমার পাশে", desc: "দূরত্ব যতই বাড়ুক, পাশে থাকার নীরব প্রতিশ্রুতি।", image: "images/akash-01.jpg", audio: "audio/যত_দোরে_যাইনা_কেনো_থাকবো_তোমার_পাশে... (2.97MB) akash-06.mp3" },
-      { serial: "07", title: "একটা ছিল সোনার কন্যা", desc: "হারিয়ে যাওয়া মায়া আর পুরোনো স্মৃতির হাহাকার।", image: "images/akash-01.jpg", audio: "audio/Ekta_Chilo_Sonar_Konna... (3.92MB) akash-07.mp3" },
-      { serial: "08", title: "তুমি গল্প ছিলে আমার উপন্যাসে", desc: "অসমাপ্ত অধ্যায়ের মতো থেকে যাওয়া সন্ধ্যার স্মৃতি।", image: "images/akash-01.jpg", audio: "audio/(তুমি গল্প ছিলে আমার উপন্যাসে) akash-08.mp3" },
-      { serial: "09", title: "মনে রেখো আমার এ গান", desc: "বিদায়ের আবহে আকাশের রেখে যাওয়া শেষ সুর।", image: "images/akash-01.jpg", audio: "audio/Mone_Rekho_Amar_E_Gaan... (4.69MB)akash-09.mp3" }
-    ];
+  const akashSongs = [
+    { serial: "01", title: "তোমারে আমি যে কত ভালোবাসি গো", desc: "নীরব সন্ধ্যার বুকে জমে থাকা গভীর ভালোবাসার সুর।", image: "images/akash-01.jpg", audio: "audio/তোমারে_আমিযে_কতো_ভালোবাসি_গো... (2.85mb) akash-01.mp3" },
+    { serial: "02", title: "আমি তোমারই প্রেমও ভিখারী", desc: "অভিমান আর আকুলতার মাঝে আকাশের কণ্ঠে ব্যাকুলতা।", image: "images/akash-01.jpg", audio: "audio/আমি_তোমারি_প্রেমও_ভিখারী... (3.97mb)akash-02.mp3" },
+    { serial: "03", title: "Sorry Dipannita", desc: "না-বলা অপরাধবোধ আর চাপা কষ্টের ভারী মুহূর্ত।", image: "images/akash-01.jpg", audio: "audio/sorry_dipannita(128k).mp3 (5.59mb) ~ akash-03.mp3" },
+    { serial: "04", title: "তুমি মন ছুঁয়ে বলো", desc: "হৃদয়ের কাছাকাছি থাকা নরম অনুভূতির গান।", image: "images/akash-01.jpg", audio: "audio/tumi_mon_chuye_bolo... (3.56mb) akash-04.mp3" },
+    { serial: "05", title: "আমার দেহের মাঝে মিশে যাওনা তুমি", desc: "গভীর টান আর একাত্মতার সুরেলা প্রকাশ।", image: "images/akash-01.jpg", audio: "audio/আমার_দেহের_মাঝে_মিশে_যাওনা_তুমি... (3.12mb) akash-05.mp3" },
+    { serial: "06", title: "যত দূরে যাইনা কেনো থাকবে তোমার পাশে", desc: "দূরত্বের মাঝেও পাশে থাকার নীরব প্রতিশ্রুতি।", image: "images/akash-01.jpg", audio: "audio/যত_দূরে_যাইনা_কেনো_থাকবে_তোমার_পাশে... (2.97mb)akash-06.mp3" },
+    { serial: "07", title: "একটা ছিল সোনার কন্যা", desc: "হারানো স্মৃতির মায়া আর বিষাদের সুর।", image: "images/akash-01.jpg", audio: "audio/ekta_chilo_sonar_konna... (3.92mb) akash-07.mp3" },
+    { serial: "08", title: "তুমি গল্প ছিলে আমার উপন্যাসে", desc: "অসমাপ্ত গল্পের পাতায় রয়ে যাওয়া ভালোবাসা।", image: "images/akash-01.jpg", audio: "audio/(তুমি গল্প ছিলে আমার উপন্যাসে) akash-08.mp3" },
+    { serial: "09", title: "মনে রেখো আমার এ গান", desc: "বিদায়ের সুরে স্মৃতি ধরে রাখার আকুতি।", image: "images/akash-01.jpg", audio: "audio/mone_rekho_amar_e_gaan... (4.69mb)akash-09.mp3" }
+  ];
+
     let currentIndex = 0;
     const audio = document.getElementById("audio");
     const sceneImg = document.getElementById("sceneImg");
