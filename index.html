@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0f172a" />
+  <title>অন্তঃদহন অ্যালবাম</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon-192.png" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, -apple-system, sans-serif; background: #0f172a; color: #f8fafc; max-width: 480px; margin: 0 auto; padding: 16px 16px 32px; line-height: 1.5; overflow-x: hidden; }
+    header { text-align: center; margin-bottom: 16px; }
+    header h1 { font-size: 1.4rem; color: #f8fafc; }
+    header p { font-size: 0.85rem; color: #94a3b8; margin-top: 2px; }
+    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+    .tab { min-width: 0; overflow: hidden; background: #1e293b; border: 1px solid #334155; border-radius: 14px; padding: 10px; color: #cbd5e1; text-align: center; cursor: pointer; }
+    .tab img { display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; border-radius: 10px; margin-bottom: 8px; background: #334155; color: transparent; font-size: 0; }
+    .tab strong { display: block; font-size: 0.9rem; color: #f8fafc; overflow-wrap: anywhere; }
+    .tab small { display: block; font-size: 0.74rem; color: #94a3b8; margin-top: 2px; }
+    .tab.active { border-color: #f97316; background: #1c1917; }
+    .player { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 14px; margin-bottom: 16px; overflow: hidden; }
+    .scene-img { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 12px; background: #0f172a; margin-bottom: 12px; color: transparent; font-size: 0; }
+    .serial-tag { font-size: 0.78rem; color: #fb923c; font-weight: 700; }
+    .song-title { font-size: 1.12rem; font-weight: 700; margin-top: 2px; }
+    .song-desc { font-size: 0.86rem; color: #cbd5e1; margin-top: 6px; }
+    audio { width: 100%; margin-top: 12px; }
+    .controls { display: flex; gap: 8px; margin-top: 10px; }
+    .controls button { flex: 1; padding: 10px 8px; border: none; border-radius: 10px; background: #334155; color: #f8fafc; font-size: 0.88rem; cursor: pointer; }
+    .controls button.play-btn { background: #ea580c; font-weight: 600; }
+    .playlist { display: flex; flex-direction: column; gap: 8px; }
+    .track { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; background: #1e293b; border: 1px solid transparent; border-radius: 12px; padding: 12px; color: #f8fafc; cursor: pointer; }
+    .track.active { border-color: #fb923c; background: #27272a; }
+    .num { font-weight: 700; color: #fb923c; min-width: 26px; font-size: 0.95rem; }
+    .info strong { display: block; font-size: 0.94rem; }
+    .info span { display: block; font-size: 0.8rem; color: #94a3b8; margin-top: 2px; }
+    .silence-box { background: #1e293b; border: 1px solid #334155; border-radius: 16px; padding: 16px; display: none; flex-direction: column; gap: 12px; }
+    .silence-card { background: #0f172a; border-left: 3px solid #fb923c; border-radius: 10px; padding: 12px; font-size: 0.9rem; color: #e2e8f0; }
+    .apk-box { margin-top: 20px; text-align: center; }
+    .apk-btn { display: inline-block; width: 100%; padding: 12px; border-radius: 12px; background: #0284c7; color: #ffffff; text-decoration: none; font-weight: 600; font-size: 0.92rem; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>অন্তঃদহন অ্যালবাম</h1>
+    <p>আকাশের কণ্ঠে গান ও সন্ধ্যার নীরব অনুভূতি</p>
+  </header>
+  <nav class="tabs">
+    <button class="tab active" id="tabAkash">
+      <img src="images/akash-cover.jpg" alt="Akash's Melody" />
+      <strong>Akash's Melody</strong>
+      <small>আকাশের গাওয়া গান</small>
+    </button>
+    <button class="tab" id="tabSondha">
+      <img src="images/sondha-cover.jpg" alt="সন্ধ্যার নীরবতা" />
+      <strong>সন্ধ্যার নীরবতা</strong>
+      <small>কণ্ঠহীন অনুভূতির পাতা</small>
+    </button>
+  </nav>
+  <div id="akashSection">
+    <section class="player">
+      <img class="scene-img" id="sceneImg" src="images/akash-01.jpg" alt="গানের দৃশ্য" />
+      <div class="serial-tag" id="serialTag">Song No: 01</div>
+      <div class="song-title" id="songTitle">গানের নাম</div>
+      <p class="song-desc" id="songDesc">দৃশ্যের বর্ণনা</p>
+      <audio id="audio" controls preload="metadata"></audio>
+      <div class="controls">
+        <button id="prevBtn">আগের গান</button>
+        <button class="play-btn" id="toggleBtn">চালান / থামান</button>
+        <button id="nextBtn">পরের গান</button>
+      </div>
+    </section>
+    <section class="playlist" id="playlist"></section>
+  </div>
+  <section class="silence-box" id="sondhaSection">
+    <img class="scene-img" src="images/sondha-cover.jpg" alt="সন্ধ্যার নীরবতা" />
+    <div class="serial-tag">কোনো গান নেই — শুধু নীরবতা</div>
+    <p class="song-desc">উপন্যাসে সন্ধ্যা কথা বলতে পারত না, তাই তার কোনো গান নেই। আকাশের প্রতিটি সুর সে নীরবে শুনেছে।</p>
+    <div class="silence-card">যে কথাগুলো কণ্ঠ দিয়ে বলা যায়নি, সেগুলো নূপুরের শব্দ আর সন্ধ্যার আকাশে জমা হয়ে ছিল।</div>
+    <div class="silence-card">ভালোবাসা শোনার জন্য সুর লাগে, কিন্তু অনুভব করার জন্য শব্দের দরকার পড়ে না।</div>
+  </section>
+  <div class="apk-box">
+    <a class="apk-btn" id="apkLink" href="#" target="_blank" rel="noopener">Android App (.apk) ডাউনলোড করুন</a>
+  </div>
+  <script>
+    const APK_DOWNLOAD_URL = "#";
+    const akashSongs = [
+      { serial: "01", title: "তোমারে আমি যে কত ভালোবাসি গো", desc: "নীরব সন্ধ্যার বুকে জমে থাকা গভীর ভালোবাসার সুর।", image: "images/akash-01.jpg", audio: "audio/তোমারে_আমিযে_কতো_ভালোবাসি_গো... (2.85MB) akash-01.mp3" },
+      { serial: "02", title: "আমি তোমারই প্রেমও ভিখারী", desc: "অভিমান আর আকুলতার মাঝে আকাশের কণ্ঠে ব্যাকুলতা।", image: "images/akash-01.jpg", audio: "audio/আমি_তোমারি_প্রেমও_ভিখারী... (3.97MB)akash-02.mp3" },
+      { serial: "03", title: "Sorry Dipannita", desc: "না-বলা অপরাধবোধ আর চাপা কষ্টের ভারী মুহূর্ত।", image: "images/akash-01.jpg", audio: "audio/Sorry_Dipannita(128k).mp3 (5.59MB) → akash-03.mp3" },
+      { serial: "04", title: "তুমি মন ছুঁয়ে বলো", desc: "সন্ধ্যার নীরব চোখের দিকে তাকিয়ে মনের কথা খোঁজার সময়।", image: "images/akash-01.jpg", audio: "audio/Tumi_Mon_Chuye_Bolo... (3.56MB) akash-04.mp3" },
+      { serial: "05", title: "আমার দেহের মাঝে মিশে যাওনা তুমি", desc: "কাছে থাকার তীব্র আকাঙ্ক্ষা আর অন্তঃদহনের আবেগ।", image: "images/akash-01.jpg", audio: "audio/আমার_দেহের_মাঝে_মিশে_যাওনা_তুমি... (3.12MB) akash-05.mp3" },
+      { serial: "06", title: "যত দূরে যাইনা কেন থাকবো তোমার পাশে", desc: "দূরত্ব যতই বাড়ুক, পাশে থাকার নীরব প্রতিশ্রুতি।", image: "images/akash-01.jpg", audio: "audio/যত_দোরে_যাইনা_কেনো_থাকবো_তোমার_পাশে... (2.97MB) akash-06.mp3" },
+      { serial: "07", title: "একটা ছিল সোনার কন্যা", desc: "হারিয়ে যাওয়া মায়া আর পুরোনো স্মৃতির হাহাকার।", image: "images/akash-01.jpg", audio: "audio/Ekta_Chilo_Sonar_Konna... (3.92MB) akash-07.mp3" },
+      { serial: "08", title: "তুমি গল্প ছিলে আমার উপন্যাসে", desc: "অসমাপ্ত অধ্যায়ের মতো থেকে যাওয়া সন্ধ্যার স্মৃতি।", image: "images/akash-01.jpg", audio: "audio/(তুমি গল্প ছিলে আমার উপন্যাসে) akash-08.mp3" },
+      { serial: "09", title: "মনে রেখো আমার এ গান", desc: "বিদায়ের আবহে আকাশের রেখে যাওয়া শেষ সুর।", image: "images/akash-01.jpg", audio: "audio/Mone_Rekho_Amar_E_Gaan... (4.69MB)akash-09.mp3" }
+    ];
+    let currentIndex = 0;
+    const audio = document.getElementById("audio");
+    const sceneImg = document.getElementById("sceneImg");
+    const serialTag = document.getElementById("serialTag");
+    const songTitle = document.getElementById("songTitle");
+    const songDesc = document.getElementById("songDesc");
+    const playlist = document.getElementById("playlist");
+    const tabAkash = document.getElementById("tabAkash");
+    const tabSondha = document.getElementById("tabSondha");
+    const akashSection = document.getElementById("akashSection");
+    const sondhaSection = document.getElementById("sondhaSection");
+    document.getElementById("apkLink").href = APK_DOWNLOAD_URL;
+    function loadSong(idx, autoPlay = false) {
+      currentIndex = (idx + akashSongs.length) % akashSongs.length;
+      const item = akashSongs[currentIndex];
+      sceneImg.src = item.image;
+      serialTag.textContent = `Song No: ${item.serial}`;
+      songTitle.textContent = item.title;
+      songDesc.textContent = item.desc;
+      audio.src = encodeURI(item.audio);
+      renderPlaylist();
+      if (autoPlay) audio.play().catch(() => {});
+    }
+    function renderPlaylist() {
+      playlist.innerHTML = "";
+      akashSongs.forEach((song, idx) => {
+        const btn = document.createElement("button");
+        btn.className = `track ${idx === currentIndex ? "active" : ""}`;
+        btn.innerHTML = `<span class="num">${song.serial}</span><span class="info"><strong>${song.title}</strong><span>${song.desc}</span></span>`;
+        btn.onclick = () => loadSong(idx, true);
+        playlist.appendChild(btn);
+      });
+    }
+    tabAkash.onclick = () => {
+      tabAkash.classList.add("active");
+      tabSondha.classList.remove("active");
+      akashSection.style.display = "block";
+      sondhaSection.style.display = "none";
+    };
+    tabSondha.onclick = () => {
+      audio.pause();
+      tabSondha.classList.add("active");
+      tabAkash.classList.remove("active");
+      akashSection.style.display = "none";
+      sondhaSection.style.display = "flex";
+    };
+    audio.addEventListener("ended", () => loadSong(currentIndex + 1, true));
+    document.getElementById("prevBtn").onclick = () => loadSong(currentIndex - 1, true);
+    document.getElementById("nextBtn").onclick = () => loadSong(currentIndex + 1, true);
+    document.getElementById("toggleBtn").onclick = () => {
+      if (audio.paused) audio.play().catch(() => {});
+      else audio.pause();
+    };
+    loadSong(0, false);
+  </script>
+</body>
+</html>
